@@ -255,6 +255,12 @@ class Base(Configuration):
         environ_name="AWS_S3_SECRET_ACCESS_KEY", environ_prefix=None
     )
     AWS_S3_REGION_NAME = values.Value(environ_name="AWS_S3_REGION_NAME", environ_prefix=None)
+    # Bytes of a file opened from S3 kept in memory before spilling to disk.
+    # 0, the django-storages default, never spills: the malware scan then holds
+    # whole files in memory.
+    AWS_S3_MAX_MEMORY_SIZE = values.PositiveIntegerValue(
+        0, environ_name="AWS_S3_MAX_MEMORY_SIZE", environ_prefix=None
+    )
     AWS_STORAGE_BUCKET_NAME = values.Value(
         "drive-media-storage",
         environ_name="AWS_STORAGE_BUCKET_NAME",

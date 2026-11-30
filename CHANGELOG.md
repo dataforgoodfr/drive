@@ -22,6 +22,7 @@ and this project adheres to
 
 - ⚡️(backend) count the admin item filter choices on demand
 - ⚡️(backend) index the item creation date to order the admin item list
+- 🐛(backend) check the file size before hashing it for the ICAP scan
 
 ## [v1.1.0] - 2026-11-20
 
